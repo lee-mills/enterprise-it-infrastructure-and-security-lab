@@ -1,37 +1,37 @@
 # AD-001 — Enterprise Active Directory Domain Rename and Identity Continuity
 
-**Simulated corporate rebranding · December 2026 · Identity and Access Management (IAM)**
+**Identity and Access Management (IAM) · Simulated corporate rebranding · December 2026**
 
-I renamed a single-domain Active Directory forest from `helpdesk.test` to `seclab.test` and updated sign-in names for **10 users**. All 10 accounts retained their original security identifiers and direct memberships across **six security groups**. I verified domain sign-in with one representative user on the existing workstation.
+The Active Directory forest and domain changed from `helpdesk.test` to `seclab.test`. **All 10 user accounts retained their original security identifiers and all 10 direct group assignments.** A representative user signed in to the existing workstation under the new domain name.
 
 ## Business objective
 
-Adopt the new corporate name while keeping employee accounts, group assignments and workstation trust intact. The key question was whether users could sign in under the new name with the same underlying identity.
+The rebranding required new sign-in names while preserving employee identities, departmental group assignments and workstation trust. The acceptance criteria covered all accounts in the Corporate organizational unit and an interactive sign-in on WS01.
 
-## Results at a glance
+## Validation results
 
-| Control | Evidence after the change |
+| Control | Verified outcome |
 | --- | --- |
 | Domain identity | The domain security identifier (SID) matched the baseline. The short domain name changed from `HELPDESK` to `SECLAB`. |
-| User identities | All 10 accounts remained enabled. Each retained its username and SID and received a `@seclab.test` user principal name (UPN). |
-| Group assignments | All 10 direct user-to-group assignments matched the baseline across six global security groups. |
+| User identities | All 10 accounts remained enabled and retained their usernames and SIDs. Each user principal name (UPN) ended in `@seclab.test`. |
+| Group membership | All 10 direct assignments matched the baseline across six global security groups. |
 | Workstation trust | WS01 reported membership in `seclab.test`. `Test-ComputerSecureChannel` returned `True`. |
-| Authentication | On WS01, `whoami /upn` returned `smitchell@seclab.test` and the logon server was `DC01`. |
-| Directory health | After legacy zone removal, `dcdiag /q` and `dcdiag /test:DNS /DnsAll /q` reported no errors. |
+| Interactive sign-in | On WS01, `whoami /upn` returned `smitchell@seclab.test`. The session identified DC01 as the logon server. |
+| Directory and name resolution | After removal of the legacy zones, `dcdiag /q` and `dcdiag /test:DNS /DnsAll /q` reported no errors. |
 
-**Validation scope.** I compared all 10 accounts and their direct memberships. I tested interactive sign-in with one account. Application and file permissions were outside the test scope.
+**Scope of testing.** The account review covered all 10 users. Interactive sign-in testing covered one user. Application and file permissions were outside the scope of this exercise.
 
 ## Change planning and recovery
 
-The lab included one Windows Server 2025 domain controller (DC01) and one Windows 11 Enterprise workstation (WS01). I recorded the domain SID, organizational units, user identities, group memberships and computer accounts before making changes.
+The lab consisted of one Windows Server 2025 domain controller (DC01) and one Windows 11 Enterprise workstation (WS01). The pre-change inventory recorded the domain SID, organizational units, user identities, group memberships and computer accounts.
 
-I took offline snapshots of both virtual machines. I canceled the system state backup because of sustained disk contention. The snapshots shared the host disk, and I did not test a restore. For a production change, I would require an independent backup and a verified recovery procedure before proceeding.
+Both virtual machines were shut down before snapshot creation. Sustained disk contention prompted cancellation of the system state backup. Both snapshots resided on the same physical disk, and no restore test took place. Recovery from a physical disk failure remained unverified.
 
 ## Implementation
 
-1. **Prepare the namespace.** I created Active Directory–integrated Domain Name System (DNS) zones for `seclab.test` and `_msdcs.seclab.test`, then reviewed the proposed forest configuration with `rendom /showforest`.
-2. **Rename the forest and domain.** From WS01, I uploaded the rename instructions, confirmed DC01 was ready and executed the change with `rendom`. I updated DC01’s primary computer name with `netdom` and repaired Group Policy references with `gpfixup`.
-3. **Update sign-in names.** I previewed all 10 changes in the Corporate organizational unit, then used PowerShell to replace only the old UPN suffix. I queried the accounts again and compared SIDs and group memberships with the baseline.
+1. **Domain Name System (DNS) preparation.** The new Active Directory–integrated zones covered `seclab.test` and `_msdcs.seclab.test`. A review of `rendom /showforest` confirmed the proposed forest name and both DNS application partitions.
+2. **Forest and domain rename.** From WS01, `rendom` uploaded the rename instructions, verified DC01’s readiness and executed the change. The operation reported zero errors. The domain controller’s primary name changed to `DC01.seclab.test` using `netdom`, and `gpfixup` updated Group Policy references.
+3. **Sign-in name updates.** A preview listed the current and proposed UPNs for all 10 Corporate accounts. The following PowerShell excerpt replaced the old suffix on the reviewed accounts. A second directory query verified the resulting sign-in names and account status.
 
 ```powershell
 $Users | ForEach-Object {
@@ -42,13 +42,23 @@ $Users | ForEach-Object {
 
 ## Troubleshooting and remediation
 
-**WS01 passed its trust check while still using the old DNS suffix.** Active Directory listed the workstation as `WS01.helpdesk.test`. On WS01, the active suffix still showed `helpdesk.test`, while the persistent setting already contained `seclab.test`. After a restart, I verified the new computer name in Active Directory and confirmed that DC01 held an address record for `WS01.seclab.test` at `192.168.122.222`.
+### Workstation trust passed while the old DNS suffix remained active
 
-**The new DNS zones still referenced the old domain.** Service discovery correctly returned `dc01.seclab.test`, but a record review exposed two stale Start of Authority (SOA) contact fields and an outdated Name Server (NS) delegation for `_msdcs`. I corrected all three references, repeated the search, removed the legacy zones and reran the directory and DNS diagnostics.
+Active Directory still listed `WS01.helpdesk.test` after the secure channel test passed. On WS01, the active DNS suffix was `helpdesk.test`, while the persistent setting already contained `seclab.test`.
+
+A restart applied the pending suffix. Active Directory then listed `WS01.seclab.test`, and the DNS zone on DC01 contained the workstation’s address record at `192.168.122.222`.
+
+### Service discovery succeeded despite three stale DNS references
+
+The directory service lookup returned `dc01.seclab.test`. A separate review of both new zones identified two Start of Authority (SOA) contact fields and one Name Server (NS) delegation that still referenced the former domain.
+
+Both SOA contacts changed to `hostmaster.seclab.test`, and the parent zone’s `_msdcs` delegation changed to `dc01.seclab.test`. A repeat search found no remaining references to the old domain in either new zone. Removal of the legacy zones preceded the final diagnostic checks.
 
 ## Lessons learned
 
-A successful sign-in established that one user could authenticate. Comparing SIDs and group memberships established identity continuity across the full lab population. Checking the workstation name and DNS records separately caught configuration issues that the successful sign-in and trust check had missed.
+- **Identity continuity and authentication required separate tests.** Comparing SIDs and memberships established continuity across the account population. The interactive sign-in demonstrated authentication for one user.
+- **Workstation trust alone did not establish DNS consistency.** Comparing the active suffix, directory computer record and DNS address record exposed the discrepancy.
+- **Recovery planning must account for shared storage.** A production change plan should include an independent system state backup and a tested restoration procedure.
 
 ## Selected evidence
 
