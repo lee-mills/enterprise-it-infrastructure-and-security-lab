@@ -2,11 +2,13 @@
 
 **Identity and Access Management (IAM) · Simulated corporate rebranding · December 2026**
 
-The Active Directory forest and domain changed from `helpdesk.test` to `seclab.test`. **All 10 user accounts retained their original security identifiers and all 10 direct group assignments.** A representative user signed in to the existing workstation under the new domain name.
+## Executive Summary
 
-## Business objective
+As part of a simulated corporate rebranding, the Active Directory forest and domain were renamed from `helpdesk.test` to `seclab.test`. The objective was to update employee sign-in names while preserving existing identities, security group memberships and workstation trust.
 
-The rebranding required new sign-in names while preserving employee identities, departmental group assignments and workstation trust. The acceptance criteria covered all accounts in the Corporate organizational unit and an interactive sign-in on WS01.
+PowerShell automation updated the user principal names (UPNs) for all 10 accounts in the Corporate organizational unit. **All 10 accounts retained their original security identifiers (SIDs). All 10 direct memberships across six security groups matched the pre-change baseline.**
+
+Post-change testing confirmed that WS01 retained its trust relationship with the renamed domain. A successful sign-in to WS01 with the existing account `smitchell@seclab.test` identified DC01 as the logon server. Final domain controller and Domain Name System (DNS) diagnostics reported no errors.
 
 ## Validation results
 
