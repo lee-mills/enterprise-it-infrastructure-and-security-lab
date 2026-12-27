@@ -8,7 +8,7 @@ The lab uses a simulated corporate environment to demonstrate operational proced
 
 ## Lab Architecture
 
-[![Enterprise IT Infrastructure and Security Lab Architecture](./01%20-%20Lab%20Architecture/SECLAB-Architecture.png)](./01%20-%20Lab%20Architecture/SECLAB-Architecture.svg)
+[![Enterprise IT Infrastructure and Security Lab Architecture](./01%20-%20Lab%20Architecture/SECLAB-Architecture.png)]
 
 The architecture represents the target environment, including planned cloud identity and security monitoring integrations.
 
