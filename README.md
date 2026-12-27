@@ -4,7 +4,7 @@ A hands-on enterprise IT lab focused on Identity and Access Management (IAM), Ac
 
 The lab uses a simulated corporate environment to demonstrate operational procedures, hybrid identity integration, automated alerting, and technical troubleshooting through documented case studies.
 
-**Technologies:** Windows Server 2025, Windows 11 Enterprise, Active Directory Domain Services, Okta Identity Cloud (SAML 2.0, SCIM 2.0), ServiceNow, Wazuh SIEM, Docker, Fedora Linux (KVM/QEMU), PowerShell, Remmina RDP.
+**Technologies:** Windows Server 2025, Windows 11 Enterprise, Active Directory Domain Services, Okta Identity Cloud (SAML 2.0, SCIM 2.0), ServiceNow (ITSM, REST API), Wazuh SIEM, Docker, Fedora Linux (KVM/QEMU), PowerShell, SSH, Remmina RDP.
 
 ## Lab Architecture
 
