@@ -29,7 +29,7 @@ Everything documented below is actively configured and verified in the lab.
 ### 2. Endpoints & Help Desk Operations (`WS01` + Remmina + ServiceNow)
 * **Windows 11 Workstation (`WS01`):** A domain-joined endpoint on `seclab.test` used to test end-user logins, Group Policy behavior, and common Help Desk troubleshooting scenarios.
 * **Remote Administration:** Accessed from the Fedora host via Remmina RDP.
-* **ITSM Ticketing:** ServiceNow serves as the central queue for tracking Help Desk requests and security incidents.
+* **ITSM & Change Management:** ServiceNow serves as the central platform for tracking Help Desk tickets, security incidents, Configuration Items (CIs), and formal Change Management (`CHG`) workflows for system changes and upgrades.
 
 ### 3. Security Operations (`WS01` → Wazuh SIEM → ServiceNow)
 * **Wazuh SIEM (Docker):** Collects endpoint logs from the Wazuh agent on `WS01` and monitors for suspicious activity (tested using simulated brute-force attacks with THC-Hydra).
