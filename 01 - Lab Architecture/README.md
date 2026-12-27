@@ -34,3 +34,12 @@ Everything documented below is actively configured and verified in the lab.
 ### 3. Security Operations (`WS01` → Wazuh SIEM → ServiceNow)
 * **Wazuh SIEM (Docker):** Collects endpoint logs from the Wazuh agent on `WS01` and monitors for suspicious activity (tested using simulated brute-force attacks with THC-Hydra).
 * **Automated Incident Creation:** Integrated Wazuh with ServiceNow via REST API so high-priority security alerts automatically open incidents in the ServiceNow queue for triage.
+
+---
+
+## Related Documentation
+
+* [Network Configuration](./Network-Configuration.md)
+* [Virtualization Configuration](./Virtualization-Configuration.md)
+
+[← Back to Home](../)
