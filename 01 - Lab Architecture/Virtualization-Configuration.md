@@ -8,10 +8,10 @@ Fedora 44 hosts two Windows virtual machines using KVM and QEMU. Libvirt manages
 
 | Guest | Operating system | RAM | Virtual disk | Assigned role |
 | --- | --- | ---: | ---: | --- |
-| DC01 | Windows Server 2025 Evaluation | 4 GiB | 60 GiB | Domain controller and DNS server |
+| DC01 | Windows Server 2025 Evaluation (Server Core) | 4 GiB | 60 GiB | Domain controller and DNS server |
 | WS01 | Windows 11 Enterprise Evaluation | 6 GiB | 80 GiB | Domain workstation and access validation |
 
-Both guests use the libvirt `default` network on `virbr0`. [Network Configuration](Network-Configuration.md) documents addressing, DNS, and connectivity checks.
+DC01 runs headless Server Core to minimize the attack surface and reduce resource overhead. Both guests use the libvirt `default` network on `virbr0`. [Network Configuration](Network-Configuration.md) documents addressing, DNS, and connectivity checks.
 
 ## Management and storage boundaries
 

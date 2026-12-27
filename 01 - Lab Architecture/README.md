@@ -13,7 +13,7 @@ Everything documented below is actively configured and verified in the lab.
 ## Core Infrastructure & Hybrid Identity
 
 * **Fedora Linux Host (`virt-manager` / KVM):** Runs the local virtual machines and hosts the Docker environment. **Remmina** is used on the Fedora host for RDP access to manage the Windows VMs and practice Help Desk remote support tasks.
-* **Active Directory (`DC01` — Windows Server 2025):** Serves as the on-premises directory for the `seclab.test` domain. It manages domain-joined machines, Group Policy, and acts as the source of truth for user accounts and groups.
+* **Active Directory (`DC01` — Windows Server 2025 Server Core):** Serves as the on-premises directory for the `seclab.test` domain. It manages domain-joined machines, Group Policy, and acts as the source of truth for user accounts and groups.
 * **Okta Identity Cloud:** Acts as the cloud Identity Provider (IdP). The **Okta AD Agent** running on `DC01` syncs on-premises users and groups into Okta's Universal Directory, where MFA and authentication policies are managed.
 
 ---
