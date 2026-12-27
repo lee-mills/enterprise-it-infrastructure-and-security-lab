@@ -35,7 +35,7 @@ The architecture represents the integrated lab environment spanning on-premises 
 |---|---|
 | Domain | `seclab.test` |
 | Host & Virtualization | Fedora 44, KVM, QEMU, libvirt, virt-manager |
-| Domain Controller (`DC01`) | Windows Server 2025 Server Core (AD DS, Okta AD Agent) |
+| Domain Controller (`DC01`) | Windows Server 2025 (AD DS, Okta AD Agent, Headless SSH/CLI) |
 | Endpoint (`WS01`) | Windows 11 Enterprise (Domain-Joined, Wazuh Agent) |
 | Cloud Identity Provider | Okta Identity Cloud (Universal Directory, MFA, SAML 2.0, SCIM 2.0) |
 | ITSM & SOC Platform | ServiceNow (SAML SSO, SCIM 2.0, Incident & Change Management) |
