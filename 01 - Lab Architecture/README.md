@@ -26,7 +26,7 @@ Everything documented below is actively configured and verified in the lab.
   * **Joiner flow verified:** Assigning a user in Okta automatically creates an active account in ServiceNow.
   * **Leaver flow verified:** Unassigning a user in Okta automatically deactivates their ServiceNow account.
 
-### 2. Endpoints & Help Desk Operations (`WS01` + Remmina + ServiceNow)
+### 2. Endpoint Administration & IT Service Management (`WS01` + Remmina + ServiceNow)
 * **Windows 11 Workstation (`WS01`):** A domain-joined endpoint on `seclab.test` used to test end-user logins, Group Policy behavior, and common Help Desk troubleshooting scenarios.
 * **Remote Administration:** Accessed from the Fedora host via Remmina RDP.
 * **ITSM & Change Management:** ServiceNow serves as the central platform for tracking Help Desk tickets, security incidents, Configuration Items (CIs), and formal Change Management (`CHG`) workflows for system changes and upgrades.
