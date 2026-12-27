@@ -11,12 +11,12 @@ Fedora 44 hosts two Windows virtual machines using KVM and QEMU. Libvirt manages
 | DC01 | Windows Server 2025 Evaluation | 4 GiB | 60 GiB | Domain controller and DNS server |
 | WS01 | Windows 11 Enterprise Evaluation | 6 GiB | 80 GiB | Domain workstation and access validation |
 
-Both guests use the libvirt `default` network on `virbr0`. [Network Configuration](Network-Configuration.md) documents addressing, DNS and connectivity checks.
+Both guests use the libvirt `default` network on `virbr0`. [Network Configuration](Network-Configuration.md) documents addressing, DNS, and connectivity checks.
 
 ## Management and storage boundaries
 
 - **Administrative access** — Fedora administrators manage VM configuration and power state through `virsh` or virt-manager. The SPICE console in virt-viewer remains available when guest networking fails. Windows sign-in still applies.
-- **Remote access** — The planned Remmina connection to WS01 uses RDP over the guest network. RDP authorization and host console access require separate validation.
+- **Remote access** — Remmina on the Fedora host connects to DC01 and WS01 over RDP across the private guest network.
 - **Storage** — The default pool uses a 200 GiB ext4 partition mounted at `/var/lib/libvirt/images`. The table lists virtual capacity. QCOW2 files consume physical storage as data is written.
 - **Recovery** — DC01 writes to the overlay `DC01.DC01-AD-Baseline`, which depends on `DC01.qcow2`. Preserve both files and their backing relationship. A host or disk failure can affect both guests.
 
@@ -29,7 +29,7 @@ Both guests use the libvirt `default` network on `virbr0`. [Network Configuratio
 | WS01 integration | Windows reported running QEMU and SPICE agents. Clipboard transfer succeeded. | Verified |
 | Independent recovery | Restore both guests from separate backup storage and verify startup on an isolated network. | Pending |
 
-Repeat the inventory checks on Fedora with either guest running or powered off.
+Repeat the inventory checks on Fedora with either guest running or powered off:
 
 ```bash
 findmnt --mountpoint /var/lib/libvirt/images -o TARGET,SOURCE,FSTYPE
@@ -38,3 +38,7 @@ for vm in DC01 WS01; do
     virsh -c qemu:///system domblklist "$vm" --details
 done
 ```
+
+---
+
+[← Back to Lab Architecture](./) · [Home](../)

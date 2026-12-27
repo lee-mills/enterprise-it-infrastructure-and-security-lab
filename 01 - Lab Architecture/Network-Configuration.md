@@ -19,7 +19,7 @@ DC01’s static address falls outside the DHCP pool. WS01 retains automatic IP c
 ## Access and service boundaries
 
 - **Guest connectivity** — DC01 and WS01 communicate directly across the bridge. Outbound traffic uses host NAT. The shared subnet provides no isolation between guests.
-- **Remote administration** — The target design uses Remmina on Fedora to reach WS01 over RDP through the private bridge. This path requires no external port forwarding.
+- **Remote administration** — Remmina on the Fedora host connects to DC01 and WS01 over RDP through the private bridge. This path requires no external port forwarding.
 - **Service dependency** — DC01 is the sole DNS resolver configured on WS01. Loss of DC01 can interrupt name resolution and domain discovery even when the gateway remains reachable.
 
 ## Validation record
@@ -28,13 +28,17 @@ DC01’s static address falls outside the DHCP pool. WS01 retains automatic IP c
 | --- | --- | --- |
 | WS01 DNS configuration | Ethernet reported `192.168.122.10` as its IPv4 DNS server. | Verified |
 | WS01 to DC01 connectivity | Four ICMP replies, 0% loss, 1 ms average round trip. | Verified |
-| Domain discovery | The LDAP SRV lookup must return `dc01.seclab.test`, resolving to `192.168.122.10`. | Pending deployment |
-| Domain trust | The workstation secure channel must return `True` after WS01 joins `seclab.test`. | Pending deployment |
+| Domain discovery | LDAP SRV lookup returns `dc01.seclab.test`, resolving to `192.168.122.10`. | Verified |
+| Domain trust | Workstation secure channel returns `True` on `seclab.test`. | Verified |
 
-Run on WS01 in elevated PowerShell after the domain join.
+Run on WS01 in elevated PowerShell to verify domain discovery and trust:
 
 ```powershell
 Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.seclab.test
 Resolve-DnsName -Type A dc01.seclab.test
 Test-ComputerSecureChannel -Verbose
 ```
+
+---
+
+[← Back to Lab Architecture](./) · [Home](../)
