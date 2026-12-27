@@ -4,23 +4,6 @@ A hands-on enterprise IT lab focused on Identity and Access Management (IAM), Ac
 
 The lab uses a simulated corporate environment to demonstrate operational procedures, technical troubleshooting, automation, and security controls through documented case studies.
 
-## Featured Case Study
-
-### [AD-001 — Enterprise Active Directory Domain Rename and Identity Continuity](./02%20-%20Active%20Directory/AD-001%20-%20Enterprise%20Active%20Directory%20Domain%20Rename%20and%20Identity%20Continuity/)
-
-Executed an Active Directory forest and domain rename during a simulated corporate rebranding while preserving existing identities and group memberships.
-
-| Validation | Outcome |
-|---|---|
-| User identities | 10 of 10 preserved |
-| Security groups | 6 preserved |
-| User Principal Names | 10 of 10 migrated |
-| Security identifiers | Preserved |
-| Group memberships | Verified |
-| Workstation trust | Verified |
-| Domain authentication | Verified |
-| Active Directory and DNS diagnostics | Passed |
-
 **Technologies:** Windows Server 2025, Windows 11 Enterprise, Active Directory Domain Services, DNS, Group Policy, PowerShell.
 
 ## Lab Architecture
