@@ -20,9 +20,9 @@ This lab simulates a unified enterprise IT environment integrating Identity and 
 
 ## Lab Architecture
 
-Fedora 44 hosts two KVM/QEMU guests managed through libvirt and accessed via Remmina RDP. `DC01` runs Windows Server 2025 as the authoritative Active Directory domain controller, and `WS01` runs Windows 11 Enterprise as the domain-joined endpoint for authentication, Help Desk support, and access testing.
+Fedora 44 hosts two KVM/QEMU guests managed through libvirt. `DC01` runs Windows Server 2025 as the authoritative Active Directory domain controller and is administered headlessly via SSH and PowerShell, while `WS01` runs Windows 11 Enterprise as the domain-joined endpoint accessed via Remmina RDP for authentication, Help Desk support, and access testing.
 
-The environment integrates on-premises Active Directory with Okta Identity Cloud for Universal Directory sync, MFA, SAML 2.0 SSO, and SCIM 2.0 automated provisioning into ServiceNow. Wazuh SIEM (running in Docker) ingests endpoint logs from `WS01`, detects threats such as brute-force attacks, and routes qualifying alerts to ServiceNow via REST API for SOC and Help Desk triage.
+The environment integrates on-premises Active Directory with Okta Identity Cloud for Universal Directory sync, MFA, SAML 2.0 SSO, and SCIM 2.0 automated provisioning into ServiceNow. Wazuh SIEM (running in Docker) ingests endpoint logs from `WS01`, performs threat detection, and routes qualifying alerts to ServiceNow via REST API for SOC and Help Desk triage.
 
 ## Core Competencies
 
