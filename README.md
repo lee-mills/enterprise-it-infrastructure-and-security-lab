@@ -28,6 +28,7 @@ The architecture represents the integrated lab environment spanning on-premises 
 
 - [Project Overview](./00%20-%20Project%20Overview/)
 - [Lab Architecture](./01%20-%20Lab%20Architecture/)
+- [Operational Documentation](./10%20-%20Operational%20Documentation/)
 
 ## Environment
 
