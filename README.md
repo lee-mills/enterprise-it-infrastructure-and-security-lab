@@ -20,7 +20,7 @@ The architecture represents the integrated lab environment spanning on-premises 
 |---|---|---|
 | Identity and Access Management | Okta Identity Cloud, AD Agent sync, SAML 2.0 SSO, SCIM 2.0 Joiner/Mover/Leaver (JML) provisioning, MFA | Implemented |
 | Active Directory | Domain services, authentication, Group Policy, DNS, authoritative user and group management | Implemented |
-| Security Operations (SOC) | Wazuh SIEM (Docker), endpoint log ingestion, brute-force detection, automated ServiceNow REST API alerting | Implemented |
+| Security Operations (SOC) | Wazuh SIEM (Docker), endpoint log ingestion, threat detection, automated ServiceNow REST API alerting | Implemented |
 | Help Desk Operations (ITSM) | ServiceNow ticket workflows, account support, remote endpoint troubleshooting via Remmina RDP | Active |
 | PowerShell and Automation | Identity provisioning, bulk administration, reporting, and validation | In development |
 
