@@ -3,7 +3,7 @@
 
 ## Project Overview
 
-This lab connects Identity and Access Management (IAM) with Security Operations Center (SOC) investigations and IT Service Management (ITSM). Its primary goal is to verify that employees receive and retain only approved access throughout the Joiner, Mover, Leaver (JML) lifecycle. SOC analysts use the same identity records to distinguish authorized changes from suspicious activity.
+This lab simulates a unified enterprise IT environment integrating Identity and Access Management (IAM), Security Operations (SOC), and Help Desk Operations (ITSM). It demonstrates end-to-end operational workflows—including hybrid identity administration, endpoint support, threat detection, and formal ServiceNow ticketing—mirroring how modern IT and security teams collaborate in production.
 
 ## Objectives
 
