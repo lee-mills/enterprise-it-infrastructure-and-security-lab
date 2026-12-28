@@ -16,6 +16,7 @@ This lab simulates a unified enterprise IT environment integrating Identity and 
 7. Manage access requests, changes, and automated security incidents in ServiceNow, tracking approvals, resolution, and service level agreement (SLA) targets.
 8. Automate provisioning, configuration checks, and audit reporting with PowerShell, Bash, and REST/SCIM APIs.
 9. Document expected and observed results, remediate control gaps, and retest each correction.
+10. Support domain-joined endpoints and perform remote Help Desk troubleshooting via Remmina RDP, alongside secure headless server administration over SSH and PowerShell.
 
 ## Lab Architecture
 
