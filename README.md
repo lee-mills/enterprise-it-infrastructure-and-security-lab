@@ -8,11 +8,11 @@ The lab uses a simulated corporate environment to demonstrate operational proced
 
 ## Lab Architecture
 
-![Enterprise IT Infrastructure and Security Lab Architecture](./01%20-%20Lab%20Architecture/SECLAB-Architecture.png)
+![Enterprise IT Infrastructure and Security Lab Architecture](./01-lab-architecture/SECLAB-Architecture.png)
 
 The architecture represents the integrated lab environment spanning on-premises Active Directory, cloud identity and automated provisioning (Okta), endpoint log ingestion and threat detection (Wazuh SIEM), and ITSM/SOC incident management (ServiceNow).
 
-[Architecture Documentation](./01%20-%20Lab%20Architecture/) · [Network Configuration](./01%20-%20Lab%20Architecture/Network-Configuration.md) · [Virtualization Configuration](./01%20-%20Lab%20Architecture/Virtualization-Configuration.md)
+[Architecture Documentation](./01-lab-architecture/) · [Network Configuration](./01-lab-architecture/Network-Configuration.md) · [Virtualization Configuration](./01-lab-architecture/Virtualization-Configuration.md)
 
 ## Technical Focus Areas
 
@@ -26,9 +26,9 @@ The architecture represents the integrated lab environment spanning on-premises 
 
 ## Project Documentation
 
-- [Project Overview](./00%20-%20Project%20Overview/)
-- [Lab Architecture](./01%20-%20Lab%20Architecture/)
-- [Operational Documentation](./10%20-%20Operational%20Documentation/)
+- [Project Overview](./00-project-overview/)
+- [Lab Architecture](./01-lab-architecture/)
+- [Operational Documentation](./10-operational-documentation/)
 
 ## Environment
 
