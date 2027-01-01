@@ -14,15 +14,15 @@ The architecture represents the integrated lab environment spanning on-premises 
 
 [Architecture Documentation](./01-lab-architecture/) · [Network Configuration](./01-lab-architecture/Network-Configuration.md) · [Virtualization Configuration](./01-lab-architecture/Virtualization-Configuration.md)
 
-## Technical Focus Areas
+## Case Studies
 
-| Discipline | Scope | Status |
-|---|---|---|
-| Identity and Access Management | Okta Identity Cloud, AD Agent sync, SAML 2.0 SSO, SCIM 2.0 Joiner/Mover/Leaver (JML) provisioning, MFA | Implemented |
-| Active Directory | Domain services, authentication, Group Policy, DNS, authoritative user and group management | Implemented |
-| Security Operations (SOC) | Wazuh SIEM (Docker), endpoint log ingestion, threat detection, automated ServiceNow REST API alerting | Implemented |
-| Help Desk Operations (ITSM) | ServiceNow ticket workflows, account support, remote endpoint troubleshooting via Remmina RDP | Active |
-| PowerShell and Automation | Identity provisioning, bulk administration, reporting, and validation | In development |
+| Category | ID | Case Study | Key Controls & Technologies | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Active Directory** | `AD-002` | [Secure Remote Administration (OpenSSH)](./02-active-directory/ad-002-secure-remote-administration/) | PowerShell Policy-as-Code (`STD-001`), `CHG0030006`, Firewall Scoping, AD RBAC | Complete |
+| **Identity & Access (IAM)** | `IAM-001` | Okta Hybrid Identity, SAML 2.0 SSO & SCIM 2.0 Provisioning | Okta AD Agent, SAML Federation, Automated JML Lifecycle | Planned |
+| **Identity & Access (IAM)** | `IAM-002` | Privileged Access Revocation & Least-Privilege Validation | Offboarding `adm.manderson`, `GG_SSH_Admins` Removal, Access Verification | Planned |
+| **Security Operations (SOC)** | `SOC-001` | Automated Threat Detection & ServiceNow Alerting | Wazuh SIEM (Docker), Endpoint Log Ingestion, REST API Incident Creation | Planned |
+| **Help Desk (ITSM)** | `HD-001` | Enterprise Endpoint Support & Incident Lifecycle | ServiceNow ITSM, Remmina RDP, Active Directory Troubleshooting | Planned |
 
 ## Project Documentation
 
