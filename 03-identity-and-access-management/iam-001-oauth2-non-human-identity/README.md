@@ -74,12 +74,6 @@ curl -s -X POST "https://<instance>.service-now.com/oauth_token.do" \
 ### 4.2 Authenticated Table API Request
 Validated end-to-end API authorization by querying the `kb_knowledge` table with the issued Bearer token:
 
-```bash
-curl -s -X GET "https://<instance>.service-now.com/api/now/table/kb_knowledge?sysparm_limit=1&sysparm_fields=number,short_description,workflow_state" \
-  -H "Authorization: Bearer <access-token>" \
-  -H "Accept: application/json" | jq .
-```
-
 **Result:** HTTP 200 OK; returned Knowledge Base record `KB0010038`, confirming `svc_api_automation` can authenticate via OAuth 2.0 and access the Knowledge Base Table API.
 
 ![OAuth API Validation](./screenshots/iam-001-04-oauth-api-validation.png)
