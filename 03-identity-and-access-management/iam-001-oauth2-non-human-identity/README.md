@@ -40,7 +40,7 @@ The `glide.oauth.inbound.client.credential.grant_type.enabled` system property d
 * **Value:** `true`
 * **Description:** `Enable OAuth 2.0 Client Credentials grant type for inbound API requests (CHG0030007)`
 
-![Create OAuth Client Credentials System Property](./screenshots/iam-001-02-create-oauth-client-credentials-property.png)
+![Create OAuth Client Credentials System Property](./screenshots/iam-001-02-oauth-client-credentials-property.png)
 
 ### Step 3: Register OAuth 2.0 Inbound Integration Endpoint
 Using the ServiceNow **Machine Identity Console** (*System OAuth → Application Registry → New Inbound Integration Experience → OAuth - Client credentials grant*), registered the inbound API endpoint:
@@ -92,3 +92,5 @@ Change Request **`CHG0030007`** was updated with implementation and validation e
 
 * **Change Record:** [`CHG0030007-Change-Record.pdf`](./CHG0030007-Change-Record.pdf)
 * **Evidence Screenshots:** [`./screenshots/`](./screenshots/)
+
+![CHG0030007 Closed](./screenshots/iam-001-05-chg0030007-closed.png)
